@@ -4,22 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/index.css">
     <title>apto a dirigir</title>
 </head>
 
 <body>
     <header>
-        <h1>apto á Dirigir</h1>
+        <h1>Apto á Dirigir</h1>
     </header>
     <main>
-        <section>
-            <form>
+        <section id="Sform">
+            <form id="form">
                 <p id="pergunta"></p>
-                <input id="resposta" type="text">
-                <button id="btn-resultado">Confimar</button>
+                <input id="resposta" type="text" required>
+                <button type="submit">Confimar</button>
             </form>
         </section>
-        <section>
+        <section id="Sresul">
             <p id="resultado"></p>
         </section>
     </main>

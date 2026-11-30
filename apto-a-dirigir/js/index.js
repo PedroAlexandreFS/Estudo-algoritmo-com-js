@@ -24,13 +24,13 @@ Fimalgoritmo
 
 //fazendo a pergunta
 let pergunta = document.querySelector('#pergunta');
-pergunta.innerHTML = `Em que ano você Nasceu?`
+pergunta.textContent = `Em que ano você Nasceu?`
 
 //pegando  a caixa
 let caixaInput = document.querySelector('#resposta');
 
 //pegando o botao
-let botao = document.querySelector('#btn-resultado');
+let form = document.querySelector('#form');
 
 //variavelde controle
 let controle = 1;
@@ -39,11 +39,14 @@ let controle = 1;
 let AnoNasceu;
 let AnoAtual;
 
-//adcionando o evento click
-botao.addEventListener('click', function () {
+//adcionando o evento de enviar no form
+form.addEventListener('submit', function (e) {
+
+    e.preventDefault();
+
     if (controle < 2) {
 
-        //quardando o valordo ano nascimento
+        //guardando o valor do ano nascimento
         AnoNasceu = Number(caixaInput.value);
 
         //Deixando em branco
