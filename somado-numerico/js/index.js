@@ -57,7 +57,7 @@ function enviar(e) {
 
         const div = document.createElement('div');
         div.innerHTML += `
-                <strong>falta ${contador} Número: ${numero}</strong><br>
+                <strong>${contador} vez Número: ${numero}</strong><br>
                 Soma Parcial : ${soma} | Maior Número até agora: ${maior} |  Menor até agora ${menor}
             `;
         resultado.appendChild(div);
