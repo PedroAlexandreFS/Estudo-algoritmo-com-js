@@ -57,7 +57,7 @@ DESCRIÇÃO: É um estudo de logica pegando as atividades que fiz em portugol e 
 [versão javaScript](futebol/js/index.js)
 
 `Somado-Numerico`:<br>
-[versão portugol](https://github.com/pedroAlexandreFS/Estudo-de-algororitimo-com-portugol/blob/main/SOMADORNUMERICO.ALG)
+[versão portugol](https://github.com/PedroAlexandreFS/Estudo-de-algoritimo-com-portugol/blob/main/SOMADORNUMERICO.ALG)
 <br>
 [Versão JavaScript](somado-numerico/js/index.js)
 
