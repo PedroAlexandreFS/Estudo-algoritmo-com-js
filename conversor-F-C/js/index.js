@@ -15,24 +15,27 @@ Fimalgoritmo
 */
 
 
-//variavel de celsius
+// =========== VARIAVEIS ===========
 let cel = 0;
-//variavel de fahrenheit
-let inputFar = document.querySelector("#textoinput");
+const inputFar = document.querySelector("#textoinput");
+const pergunta = document.querySelector("#texto");
+const form = document.querySelector("#for");
 
-//perguntando a temperatura
-document.querySelector("#texto").innerHTML = "Qual é a temperatura aqui?";
 
-//variavel do far = o valor do texto input
+//============ FUNÇÕES =============
+function converter(e) {
 
-let btn = document.querySelector("#btn-resultado");
-btn.addEventListener("click", function () {
+   e.preventDefault();
 
    let far = Number(inputFar.value);
+
    cel = (far - 32) / 1.8;
-   document.querySelector("#resultado").innerHTML = cel.toFixed(1) + "°c";
+
+   document.querySelector("#resultado").textContent=`A temperatura é ${cel.toFixed(1)} °c` ;
 
 
-})
+}
 
-
+// ============ EVENTOS ==============
+pergunta.textContent = `Qual é a temperatura aqui?`;
+form.addEventListener('submit', converter)
