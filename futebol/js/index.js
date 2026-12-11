@@ -37,105 +37,102 @@ Fimalgoritmo
 
 "use strict"
 
-//variaveis
+// ============= VARIAVEIS =============
+const pergunta = document.querySelector('#pergunta');
+const caixaInput = document.querySelector('#time1Valor');
+const form = document.querySelector('form');
+const resultado = document.querySelector('#times');
 
-let pergunta = document.querySelector('#time1');
-let caixaInput = document.querySelector('#time1Valor');
-let botao = document.querySelector('#btn-continuar');
-let resultado = document.querySelector('#times');
 
 let controle = 1;
+const partida = {
+     time1: '',
+     time2: '',
+     gol1: 0,
+     gol2: 0
 
-let time1;
-let time2;
+};
 
-let gol1;
-let gol2;
+// ============== FUNÇÕES =================
 
-let dif;
-
-//Fazendo a pergunta
-pergunta.innerHTML = `Qual o primeiro time? `;
-
-//adcionando o evento click no botao
-botao.addEventListener('click', function () {
-     if (controle == 1) {
-
-          //quardando o valor na variavel
-          time1 = caixaInput.value;
-
-          //deixando o input em branco
-          caixaInput.value = "";
-
-          //fazendo outra pergunta
-          pergunta.innerHTML = `Qual o segundo time`;
-
-          //aumentando a variavel de controle
-          controle++;
-     } else if (controle == 2) {
-
-          //quardando o segundo valor
-          time2 = caixaInput.value;
-
-          //lipando o input
-          caixaInput.value = "";
+function ProximaPergunta(texto) {
+     pergunta.textContent = texto;
+     caixaInput.value = "";
+     caixaInput.focus();
+}
 
 
-          //fazendo a pergunta
-          pergunta.innerHTML = `quanto o ${time1} marcou? `;
+function gerarResult({ time1, gol1, time2, gol2 }) {
 
-          //mostrando os times que vão jogar
-          resultado.innerHTML = `O jogo vai ser ${time1} X ${time2} `;
-
-          controle++;
-
-
-     } else if (controle == 3) {
-
-          //quardando o valor dos gols
-          gol1 = caixaInput.value;
-
-          //deixando em branco o input
-          caixaInput.value = "";
-
-          //mudando a pergunta
-          pergunta.innerHTML = `quanto o ${time2} marcou?`;
-
-          controle++;
-     } else {
-
-          let gols = document.querySelector('#gols');
-
-          //quardando o valor do segundo time marcou
-          gol2 = caixaInput.value;
-
-          //calculando a diferença e colocando abs para o resultado sempre ser positivo
-          dif = Math.abs(gol1 - gol2);
-
-          switch (dif) {
-               case 1:
-               case 2:
-                    gols.innerHTML = `O jogo foi ${time1} que marcou ${gol1} e ${time2} que marcou ${gol2} foi um jogo Normal`;
-
-                    break;
-
-               case 3:
-               case 4:
-                    gols.innerHTML = `O jogo foi ${time1} que marcou ${gol1} e ${time2} que marcou ${gol2} Foi um jogaço`;
-
-                    break;
-               case 5:
-               case 6:
-                    gols.innerHTML = `O jogo foi ${time1} que marcou ${gol1} e ${time2} que marcou ${gol2} Foi um jogo fanstatico`;
-
-                    break;
-
-               default:
-                    gols.innerHTML = `O jogo foi ${time1} que marcou ${gol1} e ${time2} que marcou ${gol2} Foi um jogo surreal `;
-
-                    break;
-          }
+     const dif = Math.abs(gol1 - gol2);
+     if (dif === 0) {
+          return `O jogoentre ${partida.time1} e ${partida.time2} terminou empatado em ${partida.gol1} X ${partida.gol2}`;
 
      }
-})
+
+     const resultadodescricao = {
+          1: 'um jogaço',
+          2: 'um jogaço',
+          3: 'um jogo fanstástico',
+          4: 'um jogo fanstástico',
+          5: 'um jogo incrivel',
+          6: 'um jogo incrivel'
+
+     };
+
+     const classificacao = resultadodescricao[dif] || 'Um jogo surreal'
+     return `O jogo foi ${partida.time1} : ${partida.gol1} X ${partida.time2}: ${partida.gol2} foi ${classificacao}`;
+
+
+
+}
+function avancarEtapa(textoproPergunta) {
+     ProximaPergunta(textoproPergunta);
+     controle++
+
+}
+function enviar(e) {
+
+     e.preventDefault();
+     const valorinput = caixaInput.value.trim();
+
+     if (controle === 1) {
+
+          partida.time1 = valorinput;
+          avancarEtapa("qual o segundo time");
+          return
+
+     }
+
+     if (controle === 2) {
+
+          partida.time2 = valorinput;
+          resultado.textContent = `O jogo vai ser ${partida.time1} X ${partida.time2} `;
+          avancarEtapa(`quanto o ${partida.time1} marcou?`);
+          return
+
+     }
+     if (controle === 3) {
+
+          partida.gol1 = Number(valorinput);
+          avancarEtapa(`quanto o ${partida.time2} marcou?`);
+          return
+
+     }
+
+     partida.gol2 = Number(valorinput);
+     resultado.textContent = gerarResult(partida);
+     caixaInput.value = '';
+
+
+
+}
+
+
+
+// ============== EVENTOS  ===============
+pergunta.textContent = `Qual o primeiro time? `;
+form.addEventListener('submit', enviar);
+
+
 
