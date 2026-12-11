@@ -22,59 +22,68 @@ inicio
 fimalgoritmo
 */
 
-
-//peguntando o ano de nascimento
-let pergunta = document.querySelector('#AnoNascimento');
-pergunta.innerHTML = "Em que ano você nasceu? ";
-
-//pegando a caixa do input do nascimento
-let inputCaixaNasci = document.querySelector('#inputAnoNascimento');
-
-//variavel para quarda o primeiro valor
-let anoNascimento;
-
-//variavel do segundo valor
-let anoAtual;
-
-//pegando o botão
-let botaoResultado = document.querySelector('#btn-confirmar');
-
-//variavel de controle
+"use strict"
+// ============= VARIAVEIS ==============
+const pergunta = document.querySelector('#AnoNascimento');
+const inputCaixaNasci = document.querySelector('#inputAnoNascimento');
+const form = document.querySelector('#form');
+const resultado = document.querySelector('#resultado');
 let controle = 1;
 
-//iniciando o evento click
-botaoResultado.addEventListener('click', function () {
-    //condicional para saber se já pode avança paa etapa dois
-    if (controle < 2) {
-        //quardando o valor ano de nascimento 
-        anoNascimento = inputCaixaNasci.value;
 
-        //deixando o input em branco
-        inputCaixaNasci.value = "";
-
-        //mudando a pergunta
-        pergunta.innerHTML = "Qual o ano atual? ";
-
-        //avançando para a etapa dois
-        controle++
+// ============= OBJETOS ================
+const idade = {
+   anoNascimento: 0,
+   anoAtual: 0
+}
 
 
-    } else {
-
-        //quardando o valor ano atual
-        anoAtual = inputCaixaNasci.value;
-
-        //calculando a idade
-        idade = anoAtual - anoNascimento;
-
-        //mostrando o resultado
-        document.querySelector('#resultado').innerHTML = "você tem: " + idade + " Anos";
-
-    };
+// ============ FUNÇÕES =================
+function proximaPergunta(texto) {
+   pergunta.textContent = texto;
+   inputCaixaNasci.value = "";
+   inputCaixaNasci.focus();
 
 
+}
+function avancarEtapa(textoproPergunta) {
+
+   proximaPergunta(textoproPergunta);
+   controle++;
+
+}
+
+function enviar(e) {
+
+   e.preventDefault();
+
+   const valorInput = inputCaixaNasci.value.trim();
+   
+   if (valorInput || isNaN(valorInput) || Number(valorInput) <= 0) {
+      resultado.textContent = `Por favor, Digite um ano Válido.`;
+      inputCaixaNasci.focus();
+      return
+   }
+
+   if (controle === 1) {
+      idade.anoNascimento = Number(valorInput);
+      avancarEtapa('Qual o ano atual?')
+      return
+   }
+
+   idade.anoAtual = Number(valorInput);
+   const dif = idade.anoAtual - idade.anoNascimento;
+   resultado.textContent = `Sua idade é ${dif} Anos.`
+
+   controle = 1;
+   avancarEtapa('Em que ano voçê nasceu?');
 
 
 
+}
 
-})
+
+// ============ EVENTOS ================
+pergunta.textContent = "Em que ano você nasceu? ";
+form.addEventListener('submit', enviar);
+

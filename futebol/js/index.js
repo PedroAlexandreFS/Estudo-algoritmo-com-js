@@ -40,7 +40,7 @@ Fimalgoritmo
 // ============= VARIAVEIS =============
 const pergunta = document.querySelector('#pergunta');
 const caixaInput = document.querySelector('#time1Valor');
-const form = document.querySelector('form');
+const form = document.querySelector('#form');
 const resultado = document.querySelector('#times');
 
 
