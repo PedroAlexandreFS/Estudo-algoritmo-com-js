@@ -42,83 +42,86 @@ Inicio
 
 "use strict";
 
-//perguntando qual a altura
-let pergunta = document.querySelector('#Altura');
-pergunta.innerHTML = "Qual a sua altura? (M)"
-
-//pegando a caixa do input altura
-let caixaInput = document.querySelector('#inputAltura');
 
 
-//variavel da altura
-let valorAltura;
+// ============== VARIAVEIS ================
+const pergunta = document.querySelector('#Altura');
+const caixaInput = document.querySelector('#inputAltura');
+const respostas = document.querySelector('#resultado');
+const Form = document.querySelector('#form');
 
-//variavelde peso
-let valorPeso;
-
-//pegando o botão
-let botaoImc = document.querySelector('#btn-imc');
-
-//variavel de controle
 let controle = 1;
 
-//variavel do imc
-let imc = 0;
+// ========= OBJETOS ===========
 
-botaoImc.addEventListener('click', function () {
-   if (controle < 2) {
-      //quardando o valor da altura
-      valorAltura = Number(caixaInput.value);
+const peso = {
+   valorAltura: 0,
+   valorPeso: 0
+}
 
-      //escrevendo em centimetros
-      if (valorAltura > 3) {
-         valorAltura = valorAltura / 100;
+// ======== FUNÇÕES ==========
+function proximapergunta(texto) {
+
+   pergunta.textContent = texto;
+   caixaInput.value = "";
+   caixaInput.focus();
+
+}
+
+function avancarEtapa(textoPergunta) {
+   proximapergunta(textoPergunta);
+   controle++;
+}
+
+function enviar(e) {
+
+   e.preventDefault();
+   const valorInput = caixaInput.value;
+   if (controle === 1) {
+
+      peso.valorAltura = Number(valorInput);
+      avancarEtapa('Qual a seu peso? (kg)');
+      if (peso.valorAltura > 3) {
+         peso.valorAltura = peso.valorAltura / 100;
       }
 
-      //deixando o input em branco
-      caixaInput.value = "";
-
-      //mudando a pergunta
-      pergunta.innerHTML = "Qual a seu peso? (kg)"
-
-      //avançando uma etapa
-      controle++
-
-   } else {
-      //quardando o valor do peso
-      valorPeso = Number(caixaInput.value);
-
-      // calculando o valor
-      imc = valorPeso / (valorAltura** 2);
-
-      //variavel da resposta
-      let respostas = document.querySelector('#resultado');
-
-      //condição para informar se o imc está normal
-      if (imc < 17) {
-         respostas.innerHTML = "seu imc é: " + imc.toFixed(2) + "  Está muito baixo peso!!"
-
-      } else if (imc >= 17 && imc < 18.5) {
-         respostas.innerHTML = "seu imc é: " + imc.toFixed(2) + "  Está baixo do peso!"
-      } else if (imc >= 18.5 && imc < 25) {
-         respostas.innerHTML = "seu imc é: " + imc.toFixed(2) + "  Está no peso ideal"
-      } else if (imc >= 25 && imc < 30) {
-         respostas.innerHTML = "seu imc é: " + imc.toFixed(2) + "  Sobrepeso!"
-
-      } else if (imc >= 30 && imc < 35) {
-         respostas.innerHTML = "seu imc é: " + imc.toFixed(2) + "  obesidade!!"
-      } else if (imc >= 35 && imc < 40) {
-         respostas.innerHTML = "seu imc é: " + imc.toFixed(2) + "  obesidade servera!!!"
-
-      } else {
-         respostas.innerHTML = "seu imc é: " + imc.toFixed(2) + " obesidade morbida!!!!"
-      }
-
+      return
 
    }
 
+   peso.valorPeso = Number(valorInput);
+   imcResultado()
+   reiniciar()
+
+}
+
+function classificação(imc) {
+   if (imc < 18.5) return `Está abaixo do peso!`;
+   if (imc < 25) return `Está com peso normal!`;
+   if (imc < 30) return `Está com sobrepeso!`;
+   if (imc < 35) return `Está com obesidade grau 1!`;
+   if (imc < 40) return `Está com obesidade grau 2!`;
+   return `Está com obsidade grau 3!`;
+}
+
+function imcResultado() {
+
+   imc = peso.valorPeso / (peso.valorAltura ** 2);
+   const texto = classificação(imc);
+   respostas.textContent = `seu imc é: ${imc.toFixed(2)} ${texto}`
+
+}
+
+function reiniciar() {
+   controle = 1;
+   peso.valorAltura = 0;
+   peso.valorAltura = 0;
+   proximapergunta('Qual a sua altura? (CM)')
+}
 
 
+// ========== EVENTOS =============
+reiniciar();
+Form.addEventListener('submit', enviar);
 
 
-})
