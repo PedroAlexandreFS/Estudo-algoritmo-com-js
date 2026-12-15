@@ -20,7 +20,7 @@ let cel = 0;
 const inputFar = document.querySelector("#textoinput");
 const pergunta = document.querySelector("#texto");
 const form = document.querySelector("#for");
-
+const resultado = document.querySelector('#resultado');
 
 //============ FUNÇÕES =============
 function converter(e) {
@@ -28,12 +28,8 @@ function converter(e) {
    e.preventDefault();
 
    let far = Number(inputFar.value);
-
    cel = (far - 32) / 1.8;
-
-   document.querySelector("#resultado").textContent=`A temperatura é ${cel.toFixed(1)} °c` ;
-
-
+   resultado.textContent=`A temperatura é ${cel.toFixed(1)} °c` ;
 }
 
 // ============ EVENTOS ==============

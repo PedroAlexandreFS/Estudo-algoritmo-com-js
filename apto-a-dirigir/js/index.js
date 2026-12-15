@@ -20,58 +20,70 @@ Inicio
 Fimalgoritmo
 */
 
-"use strict";
+"use strict"
 
-//fazendo a pergunta
-let pergunta = document.querySelector('#pergunta');
-pergunta.textContent = `Em que ano você Nasceu?`
+// =========== VARIAVEIS ===============
+const pergunta = document.querySelector('#pergunta');
+const caixaInput = document.querySelector('#resposta');
+const form = document.querySelector('#form');
+const resultado = document.querySelector('#resultado');
 
-//pegando  a caixa
-let caixaInput = document.querySelector('#resposta');
-
-//pegando o botao
-let form = document.querySelector('#form');
-
-//variavelde controle
 let controle = 1;
 
-//variaveis de Resposta
-let AnoNasceu;
-let AnoAtual;
+// =========== OBJETOS ===============
+const pessoa = {
+    AnoNasceu: 0,
+    AnoAtual: 0,
+    idade: 0
+}
+// ============== FUNÇÕES ==============
+function proximaPergunta(texto) {
+    pergunta.textContent = texto;
+    caixaInput.value = "";
+    caixaInput.focus();
+}
 
-//adcionando o evento de enviar no form
-form.addEventListener('submit', function (e) {
+function avancarEtapa(perguntaTexto) {
+    proximaPergunta(perguntaTexto);
+    controle++;
+}
+
+function calculo({ AnoNasceu, AnoAtual }) {
+
+    return AnoAtual - AnoNasceu;
+}
+
+function resultadoIdade(idade) {
+    if (idade >= 18) return `sua idade é ${idade}, você está apto para dirigir. `;
+    return `sua idade é ${idade}, você não está apto para dirigir.`;
+}
+
+function reiniciar() {
+    controle = 1;
+    proximaPergunta('Qual o Ano de Nascimento?')
+
+}
+
+function enviar(e) {
 
     e.preventDefault();
 
-    if (controle < 2) {
+    const valorInput = caixaInput.value;
+    if (controle === 1) {
 
-        //guardando o valor do ano nascimento
-        AnoNasceu = Number(caixaInput.value);
-
-        //Deixando em branco
-        caixaInput.value = "";
-
-        //mudando a pergunta
-        pergunta.innerHTML = `Qual o ano Atual?`
-
-        //aumentando o valor do controle para avançar
-        controle++
-    } else {
-
-        //quardando o valor do ano atual
-        AnoAtual = Number(caixaInput.value);
-
-        //calculando a idade
-        let resposta = AnoAtual - AnoNasceu;
-
-        //mostrando a idade
-        if (resposta >= 18) {
-            document.querySelector('#resultado').innerHTML = `sua idade é ${resposta}, você está apto para dirigir. `;
-        } else {
-            document.querySelector('#resultado').innerHTML = `sua idade é ${resposta}, você não está apto para dirigir.`;
-        }
-
+        pessoa.AnoNasceu = Number(valorInput);
+        avancarEtapa(`Qual o ano Atual?`);
+        return
     }
 
-})
+    if (controle === 2) {
+        pessoa.AnoAtual = Number(valorInput);
+        pessoa.idade = calculo(pessoa);
+        resultado.textContent = resultadoIdade(pessoa.idade);
+        reiniciar();
+    }
+}
+
+// ============== EVENTOS ===============
+reiniciar();
+form.addEventListener('submit', enviar);

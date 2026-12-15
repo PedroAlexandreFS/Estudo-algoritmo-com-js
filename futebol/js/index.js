@@ -66,7 +66,7 @@ function gerarResult({ time1, gol1, time2, gol2 }) {
 
      const dif = Math.abs(gol1 - gol2);
      if (dif === 0) {
-          return `O jogoentre ${partida.time1} e ${partida.time2} terminou empatado em ${partida.gol1} X ${partida.gol2}`;
+          return `O jogoentre ${time1} e ${time2} terminou empatado em ${partida.gol1} X ${partida.gol2}`;
 
      }
 

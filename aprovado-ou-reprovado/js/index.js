@@ -27,71 +27,78 @@ Fimalgoritmo
 
 */
 
-"use strict";
+"use strict"
 
-//variaveis
 
-let pergunta = document.querySelector('#textoNota');
-let caixaInput = document.querySelector('#valorNota');
-
-let nota1;
-let nota2;
-let M;
+// =========== VARIAVEIS ============
+const pergunta = document.querySelector('#textoNota');
+const caixaInput = document.querySelector('#valorNota');
+const formu = document.querySelector('#formu');
+const resposta = document.querySelector('#resposta');
 
 let controle = 1;
-let formu = document.querySelector('#formu');
 
-//Escrevendo a pergunta;
-pergunta.innerHTML = `Qual a primeira nota? `
+// =========== OBJETOS ============
+const nota = {
+   nota1: 0,
+   nota2: 0,
+   M: 0
+}
 
+// ============== FUNÇÕES ==============
+function proximaPergunta(texto) {
+   pergunta.textContent = texto;
+   caixaInput.value = "";
+   caixaInput.focus();
+}
 
-//adicionando o evento click no botao
-formu.addEventListener('submit', function (e) {
+function avancarEtapa(textoPergunta) {
+   proximaPergunta(textoPergunta);
+   controle++;
+}
 
-   e.preventDefault()
+function resultadoFinal(M) {
+   if (M >= 7) return `Sua Média foi ${M.toFixed(1)} você foi Aprovado.`;
+   if (M < 7) return `Sua Média foi ${M.toFixed(1)} você foi Reprovado.`;
+}
 
+function reiniciar() {
+   controle = 1;
+   proximaPergunta(`qual a primeira nota ? `);
+}
 
-   if (controle < 2) {
-      //quardando o primeiro valor
-      nota1 = Number(caixaInput.value);
+function calculo({ nota1, nota2 }) {
+   return (nota1 + nota2) / 2;
+}
 
-      //limpando o input
-      caixaInput.value = "";
+function enviar(e) {
 
-      //escrevendo outra pergunta
-      pergunta.innerHTML = `qual a segunda nota? `;
+   e.preventDefault();
+   const valorInput = Number(caixaInput.value);
 
-      //aumentando a variavel de controle para avançar para segunda pergunta
-      controle++;
+   if (controle === 1) {
 
-   } else {
+      nota.nota1 = valorInput;
+      avancarEtapa(`qual a segunda nota?`)
+      return
 
-      //quardando o valor da segunda nota
-      nota2 = Number(caixaInput.value);
-
-      //calculando a mediadas notas
-      M = (nota1 + nota2) / 2;
-
-      controle--;
-
-      //limpando o input
-      caixaInput.value = "";
-
-      //escrevendo outra pergunta
-      pergunta.innerHTML = `qual a primeira nota? `;
-
-
-
-      //decidindo se foi aprovado ou não
-      if (M >= 7) {
-
-         //Escrevendo a media do aluno
-         document.querySelector('#resposta').innerHTML = `Sua Média foi ${M.toFixed(1)} você foi Aprovado.`;
-
-      } else {
-         //Escrevendo a media do aluno
-         document.querySelector('#resposta').innerHTML = `Sua Média foi ${M.toFixed(1)} você foi Reprovado.`;
-      }
    }
 
-})
+   if (controle === 2) {
+
+      nota.nota2 = valorInput;
+      nota.M = calculo(nota);
+      calculo(nota);
+      resposta.textContent = resultadoFinal(nota.M);
+      reiniciar();
+   }
+
+
+}
+
+
+// =========== EVENTOS ==============
+reiniciar();
+formu.addEventListener('submit', enviar);
+
+
