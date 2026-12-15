@@ -34,39 +34,34 @@ Inicio
 Fimalgoritmo
 */
 
-"use strict";
+"use strict"
+
+// =========== VARIÁVEIS ==============
+const pergunta = document.querySelector('#texto');
+const caixaInput = document.querySelector('#inputNota');
+const form = document.querySelector('#form');
+const NotaR = document.querySelector('#resposta');
+
+// ============= FUNÇÕES  ===============
+function enviar(e) {
+   e.preventDefault();
+   const nota = Number(caixaInput.value);
+   const classi = classificacao(nota);
+   NotaR.textContent = classi;
+   caixaInput.value = "";
+   caixaInput.focus();
+}
+
+function classificacao(nota) {
+   if (nota >= 900) return `Sua nota é ${nota} e foi A`
+   if (nota >= 800) return `Sua nota é ${nota} e foi B`
+   if (nota >= 700) return `Sua nota é ${nota} e foi C`
+   if (nota >= 600) return `Sua nota é ${nota} e foi D`
+   if (nota >= 450) return `Sua nota é ${nota} e foi E`
+   return `Sua nota é ${nota} e foi F`
+}
 
 
-//variaveis
-let pergunta = document.querySelector('#texto');
-let caixaInput = document.querySelector('#inputNota');
-let botao = document.querySelector('#btn-confirmar');
-let nota;
-let NotaF = document.querySelector('#resposta');
-
-//perguntando a nota
-pergunta.innerHTML = `qual foi sua Nota? `
-
-//adicionado o evento click no botão
-botao.addEventListener('click', function () {
-    //pegando o vlor da nota
-    nota = caixaInput.value;
-
-    //definindo a nota final
-    if (nota >= 900) {
-        NotaF.innerHTML = `Sua nota é ${nota} e foi A`;
-
-    } else if (nota >= 800) {
-        NotaF.innerHTML = `Sua nota é ${nota} e foi B`;
-
-    } else if (nota >= 700) {
-        NotaF.innerHTML = `Sua nota é ${nota} e foi c`;
-    } else if (nota >= 600) {
-        NotaF.innerHTML = `Sua nota é ${nota} e foi D`;
-    } else if (nota >= 450) {
-        NotaF.innerHTML = `Sua nota é ${nota} e foi E`;
-    } else {
-        NotaF.innerHTML = `Sua nota é ${nota} e foi F`;
-    }
-
-})
+// ============= EVENTOS ==============
+pergunta.textContent = `qual foi sua Nota? (0 a 1000) `;
+form.addEventListener('submit', enviar);

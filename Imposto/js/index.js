@@ -14,23 +14,25 @@ Fimalgoritmo
 
 */
 
-//escrevendo "valor do itens na tela"
-document.querySelector('#textoItens').innerHTML = "Valor dos itens:";
-//pegando a caixa do input
-let inputCaixaValor = document.querySelector('#inputValor');
+"use strict"
 
-//pegando o botão de calcular
-let botaoCalcular = document.querySelector('#btn-calcular');
+// ============== VARIAVEIS ===============
+const valorItem = document.querySelector('#textoItens');
+const inputCaixaValor = document.querySelector('#inputValor');
+const form = document.querySelector('#form');
+const resultado = document.querySelector('#resultado');
 
-//adcionando o evento click
-botaoCalcular.addEventListener('click', function () {
+// ============== FUNÇÕES =================
+function enviar(e) {
 
-    //pegando o valor do input
-    let inputValor = Number(inputCaixaValor.value);
+    e.preventDefault();
+    const inputValor = Number(inputCaixaValor.value);
+    const imposto = inputValor + (inputValor * 60) / 100;
+    resultado.textContent = `o valor é de:  ${imposto.toFixed(2)}  com imposto de 60%.`;
+    inputCaixaValor.value = "";
+    inputCaixaValor.focus();
 
-    //Calculando o imposto
-    imposto = inputValor + (inputValor * 60) / 100;
-
-    //Escrevendo resultado na tela
-    document.querySelector('#resultado').innerHTML = "o valor é de: " + imposto + " com imposto de 60%.";
-})
+}
+// ========== EVENTOS ===============
+valorItem.textContent = "Valor dos itens:";
+form.addEventListener('submit', enviar);

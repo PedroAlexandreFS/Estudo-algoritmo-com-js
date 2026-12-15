@@ -116,7 +116,7 @@ function reiniciar() {
    controle = 1;
    peso.valorAltura = 0;
    peso.valorAltura = 0;
-   proximapergunta('Qual a sua altura? (CM)')
+   proximapergunta('Qual a sua altura? (CM)');
 }
 
 

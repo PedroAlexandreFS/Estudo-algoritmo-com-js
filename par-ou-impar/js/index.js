@@ -19,21 +19,30 @@ Inicio
 Fimalgoritmo
 */
 
-//colocando o texto na tela
-document.querySelector('#texto').innerHTML = "Escolha um número: ";
-//pegando a caixa do input
-let caixaInput = document.querySelector('#caixaInput');
-//pegando o botão
-let btnInput = document.querySelector('#btn-resultado');
-//Adicionando o evento click
-btnInput.addEventListener('click', function () {
-    //pegando o valordo input
-    let valor = Number(caixaInput.value);
-    //colocando a condição para saber se o número é par ou impar
-    if (valor % 2 === 0 ) {
-        document.querySelector('#texto2').innerHTML = 'O número é par'
 
-    } else {
-        document.querySelector('#texto2').innerHTML  ='O número é impar'
-    }
-})
+// ============ VARIÁVEIS =============
+const pergunta = document.querySelector('#texto');
+const caixaInput = document.querySelector('#caixaInput');
+const form = document.querySelector('#form');
+const resultado = document.querySelector('#texto2');
+
+// ============ FUNÇÔES ===============
+function resultadoFinal(valor) {
+
+   if (valor % 2 === 0) return 'O número é par';
+   return 'O número é impar';
+
+}
+
+function enviar(e) {
+
+   e.preventDefault();
+   const valor = Number(caixaInput.value);
+   resultado.textContent = resultadoFinal(valor);
+   caixaInput.value = "";
+   caixaInput.focus();
+
+}
+// ============== EVENTOS ==================
+form.addEventListener('submit', enviar);
+pergunta.textContent = "Escolha um número: "

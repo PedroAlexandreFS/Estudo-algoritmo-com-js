@@ -12,18 +12,25 @@ inicio
 fimalgoritmo
 */
 
-//escrevendo "quantos reais eu tenho"
-document.querySelector('#texto').innerHTML = "Quantos reais eu tenho? "
-//pegando a caixa do input
-let inputCaixaValor = document.querySelector('#inputValor');
-//pegando o botao
-let botaoCalcular = document.querySelector('#btn-Calcular');
-//adcionando o evento click
-botaoCalcular.addEventListener('click', function () {
-   //pegando o valor do input
-   let valorReais = inputCaixaValor.value;
-   //calculando o resultado
-   dolar = valorReais / 5.20;
-   //escrevendo o resultado na tela
-   document.querySelector('#resultado').innerHTML = "Isso é que tenho em dolar: $" + dolar.toFixed(2)
-})
+// ============ VARIÁVEIS =========
+const pergunta = document.querySelector('#texto');
+const inputCaixaValor = document.querySelector('#inputValor');
+const form = document.querySelector('#form');
+const resultado = document.querySelector('#resultado');
+
+// =========== FUNÇÕES ==============
+function enviar(e) {
+   e.preventDefault();
+
+   const valorReais = Number(inputCaixaValor.value);
+   const dolar = valorReais / 5.20;
+   resultado.textContent = ` Isso é o que tenho em Dólares $${dolar.toFixed(2)}`;
+
+   inputCaixaValor.value = "";
+   inputCaixaValor.focus();
+}
+
+// =========== EVENTOS ==============
+pergunta.textContent = `Quantos reais eu tenho?`;
+form.addEventListener('submit', enviar);
+

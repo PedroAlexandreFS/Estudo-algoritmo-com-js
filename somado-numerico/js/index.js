@@ -34,7 +34,6 @@ const inputCaixa = document.querySelector('#Digit');
 const resultado = document.querySelector('#Sresul');
 const form = document.querySelector('#form');
 
-let numero = 0;
 let soma = 0;
 let maior = -Infinity;
 let menor = Infinity;
@@ -43,29 +42,34 @@ let contador = 0;
 
 // ========== FUNÇÕES ================
 function enviar(e) {
+   e.preventDefault();
+   if (contador < 10) {
+      const numero = Number(inputCaixa.value);
+      calculo(numero);
+      geradorFrases(numero);
 
-    e.preventDefault();
-    if (contador < 10) {
+   }
 
-        numero = Number(inputCaixa.value);
+   function calculo(numero) {
 
-        if (numero > maior) maior = numero;
-        if (numero < menor) menor = numero;
+      if (numero > maior) maior = numero;
+      if (numero < menor) menor = numero;
 
-        soma += numero;
-        contador++;
+      soma += numero;
+      contador++;
+   }
 
-        const div = document.createElement('div');
-        div.innerHTML += `
+   function geradorFrases(numero) {
+      const div = document.createElement('div');
+      div.innerHTML += `
                 <strong>${contador} vez Número: ${numero}</strong><br>
                 Soma Parcial : ${soma} | Maior Número até agora: ${maior} |  Menor até agora ${menor}
             `;
-        resultado.appendChild(div);
+      resultado.appendChild(div);
 
-        inputCaixa.value = "";
-        inputCaixa.focus;
-
-    }
+      inputCaixa.value = "";
+      inputCaixa.focus;
+   }
 
 
 
