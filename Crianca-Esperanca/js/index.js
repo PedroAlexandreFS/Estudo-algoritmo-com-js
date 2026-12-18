@@ -39,7 +39,13 @@ Fimalgoritmo
 
 "use strict"
 
-//objeto com os valores das opções do select
+// ============= VARIAVEIS ===============
+const resultado = document.querySelector("#resultado");
+const form = document.querySelector("#form");
+const escolhar = document.querySelector('#doar');
+
+
+// ============= OBJETOS ================
 const doacao = {
    "1": "10",
    "2": "25",
@@ -49,68 +55,48 @@ const doacao = {
 
 };
 
-//variaveis
-const resultado = document.querySelector("#resultado");
-const form = document.querySelector("#form");
-const escolhar = document.querySelector('#doar');
 
-//Adicionado o evento submit para o formulario
-form.addEventListener('submit', function (e) {
+// ============ FUNÇÕES =================
+function enviar(e) {
 
-   //impedindo a pagina recarregar apos o envio do formulario
    e.preventDefault();
 
-   //variaveis valor do select
-   const valorscolhido = escolhar.value;
+   const valorEscolhido = Number(escolhar.value);
+   const valordoacao = doacao[valorEscolhido];
 
-   //atribuindo o valor do select para o objeto
-   const valordoacao = doacao[valorscolhido];
-
-   //variavel para verificar se o input existe
-   const inputExiste = document.querySelector('#inputExiste')
+   if (valorEscolhido === 4) return novoInput();
+   if (valorEscolhido === 5) return resultado.textContent = `Doação Cancelada`;
+   return resultado.textContent = `o valor doado foi R$${valordoacao}`;
 
 
-   // se o valor escolhido for igual a "4 corresponde ao valor do objeto
+}
+
+function novoInput() {
+
+   const inputExiste = document.querySelector('#inputExiste');
+
+   if (!inputExiste) {
+
+      const novoInput = document.createElement("input");
+      novoInput.type = 'number';
+      novoInput.id = 'inputExiste';
+      novoInput.placeholder = 'Digite o valor';
 
 
-
-   if (valorscolhido === "4") {
-
-      // entao ele ira conferir se inputExiste se ele nao existir,
-      if (!inputExiste) {
-         // ele irá cria um input adcionando" tipo,id e placeholder.
-         const novoInput = document.createElement("input");
-         novoInput.type = 'number';
-         novoInput.id = 'inputExiste';
-         novoInput.placeholder = 'Digite o valor';
-
-         //e fazendo o resultado avisando para digita o valor.
-         resultado.textContent = `Digite o valor desejado :`;
-         //adcionando um filho no elemento do resultado
-         resultado.appendChild(novoInput);
-         //quando o input aparecer ficar em foco
-         novoInput.focus();
-      } else {
-         //caso o input ja exista entao pegar o valor
-         const valorDigitado = inputExiste.value;
-         //conferindo se o valor digitado tem alguma coisa ou se o usuario digitou numero negativo
-         if (valorDigitado === "" || valorDigitado < 0) {
-            alert("Por favor, digite um valor válido");
-
-         } else {
-            //caso o valor digitado seja validoele escreverar ovalor doado
-            resultado.textContent = `o valor doado foi R$${valorDigitado}`;
-         }
-
-      }
-      //casoo usuario canceler a operação aparecerar doação cancelada
-      //senao aparecerar o valor doado
-   } else if (valorscolhido === "5") {
-      resultado.textContent = `Doação Cancelada`
+      resultado.textContent = `Digite o valor desejado :`;
+      resultado.appendChild(novoInput);
+      novoInput.focus();
    } else {
-      resultado.textContent = `o valor doado foi R$${valordoacao}`;
+
+      const valorDigitado = inputExiste.value;
+
+      if (valorDigitado === "" || valorDigitado <= 0)
+         return alert("Por favor, digite um valor válido");
+      return resultado.textContent = `o valor doado foi R$${valorDigitado}`;
+
    }
 
+}
 
-});
-
+// ============ EVENTOS =================
+form.addEventListener('submit', enviar);

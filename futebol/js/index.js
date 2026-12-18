@@ -103,7 +103,6 @@ function enviar(e) {
           return
 
      }
-
      if (controle === 2) {
 
           partida.time2 = valorinput;
@@ -123,9 +122,6 @@ function enviar(e) {
      partida.gol2 = Number(valorinput);
      resultado.textContent = gerarResult(partida);
      caixaInput.value = '';
-
-
-
 }
 
 

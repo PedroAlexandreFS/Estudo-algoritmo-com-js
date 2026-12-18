@@ -24,23 +24,26 @@ Inicio
 Fimalgoritmo
 */
 
+"use strict"
 
 // ========= VARIAVEIS ============
 const inputCaixa = document.querySelector("#inputTexto");
 const form = document.querySelector('#form');
 const btnConfimar = document.querySelector("#btn-confirmar");
 const parcelas = document.querySelector("#parcelas");
-
-
+const texto2 = document.querySelector("#texto2");
+const texto3 = document.querySelector("#texto3");
+const texto4 = document.querySelector("#texto4");
 
 // ========== FUNÇÕES ==============
 
 function calcularJuros() {
+
     let inputTexto = Number(inputCaixa.value);
     let juros = (inputTexto * 20) / 100;
     inputTexto += juros;
-
     return inputTexto + juros;
+
 }
 
 function enviar(e) {
@@ -49,25 +52,19 @@ function enviar(e) {
 
     let valorJuros = calcularJuros();
 
-
-    //mostrando o valor com juros para o usuario
-    document.querySelector("#texto2").textContent = `valor do emprestimo a pagar vai ficar: R$ ${valorJuros}  com o juros de 20%`;
-
-    //perguntando a quantidade de parcelas 
-    document.querySelector("#texto3").textContent = `Em quantas parcelas: R$ ${valorJuros.toFixed(2)} `;
+    texto2.textContent = `valor do emprestimo a pagar vai ficar: R$ ${valorJuros}  com o juros de 20%`;
+    texto3.querySelector("#texto3").textContent = `Em quantas parcelas: R$ ${valorJuros.toFixed(2)} `;
 
 }
 
 
 function confirmar() {
 
-
     let valorJuros = calcularJuros();
     let qtParcelas = parcelas.value;
-    let valorParcelado = valorJuros/ qtParcelas;
+    let valorParcelado = valorJuros / qtParcelas;
 
-
-    document.querySelector("#texto4").innerHTML = `O valor parcelado ficou: R$ ${valorParcelado.toFixed(2)}`;
+    texto4.querySelector("#texto4").innerHTML = `O valor parcelado ficou: R$ ${valorParcelado.toFixed(2)}`;
 
 }
 
